@@ -1,21 +1,31 @@
 import ProductCard from "./ProductCard";
 
-function ProductList({ products, addToCart }) {
+function ProductList({ products, onAddToCart }) {
+
   return (
-    <div style={{
-      display:"grid",
-      gridTemplateColumns:"repeat(3,1fr)",
-      gap:"20px",
-      padding:"20px"
-    }}>
-      {products.map((product) => (
-        <ProductCard
-          key={product.id}
-          product={product}
-          addToCart={addToCart}
-        />
-      ))}
+
+    <div className="product-list">
+
+      <h2 className="section-title">
+        Our Products
+      </h2>
+
+      <div className="product-grid">
+
+        {products.map((product) => (
+
+          <ProductCard
+            key={product.id}
+            product={product}
+            onAddToCart={onAddToCart}
+          />
+
+        ))}
+
+      </div>
+
     </div>
+
   );
 }
 
